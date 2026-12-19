@@ -109,18 +109,18 @@ db.exam = [db.quran[0], db.quran[1], db.athkar[0], db.prophets[0], db.logic[0], 
 let stars = Number(localStorage.getItem('smart_stars') || 0);
 function say(txt) {
   try {
-    if ('speechSynthesis' in window) {
+    const clean = txt.replace(/[^\u0600-\u06FF\s،!؟:]/g, '');
+    if (window.AndroidTTS) {
+      window.AndroidTTS.speak(clean);
+    } else if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
-      const clean = txt.replace(/[^\u0600-\u06FF\s،!؟:]/g, '');
       const u = new SpeechSynthesisUtterance(clean);
-      const vs = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.includes('ar'));
-      const male = vs.find(v => /male|majed|tarik|naayf|hamdan|maged/i.test(v.name)) || vs[vs.length - 1];
-      if (male) u.voice = male;
-      u.lang = 'ar-SA'; u.rate = 0.92; u.pitch = 0.78;
+      u.lang = 'ar-SA'; u.rate = 0.92; u.pitch = 0.80;
       window.speechSynthesis.speak(u);
     }
   } catch (e) {}
 }
+
 function addStar(n) { stars += n; localStorage.setItem('smart_stars', stars); }
 
 function showHome() {
