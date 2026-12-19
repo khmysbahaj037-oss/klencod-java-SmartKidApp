@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>موسوعة العبقري المسلم</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 12px; min-height: 100vh; background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .card { background: #fff; width: 100%; max-width: 440px; border-radius: 28px; padding: 16px 14px; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.4); border: 5px solid #f4a261; }
+  .mascot { display: flex; align-items: center; gap: 10px; background: #fefae0; border: 2px dashed #e9c46a; border-radius: 18px; padding: 8px 12px; margin-bottom: 10px; cursor: pointer; }
+  .bubble { font-size: 13.5px; font-weight: bold; color: #264653; text-align: right; flex: 1; line-height: 1.4; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; background: #f1faee; padding: 7px 14px; border-radius: 50px; margin-bottom: 10px; font-weight: bold; font-size: 14px; color: #1d3557; }
+  .home-btn { background: #a8dadc; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 16px; cursor: pointer; }
+  .title { font-size: 22px; font-weight: 900; color: #1d3557; margin: 2px 0; }
+  .sub { font-size: 12px; color: #6c757d; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn { padding: 12px 6px; border: none; border-radius: 16px; color: #fff; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 4px 0 rgba(0,0,0,0.2); }
+  .btn:active { transform: translateY(2px); }
+  .icon { font-size: 26px; }
+  .b1{background:#1b9aaa} .b2{background:#06d6a0;color:#111} .b3{background:#118ab2} .b4{background:#ef476f} .b5{background:#ff006e} .b6{background:#8338ec}
+  .b7{background:#f77f00} .b8{background:#3a86ff} .b9{background:#2a9d8f} .b10{background:#e9c46a;color:#111} .b11{background:#e63946} .b12{background:#457b9d}
+  .vis { font-size: 50px; margin: 6px 0; cursor: pointer; }
+  .q-text { font-size: 18px; font-weight: 800; color: #1e293b; margin-bottom: 12px; line-height: 1.5; cursor: pointer; background: #f8fafc; padding: 8px; border-radius: 14px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 14px; background: #f8fafc; font-size: 16.5px; font-weight: bold; color: #0f172a; cursor: pointer; }
+  .why { margin-top: 10px; padding: 9px; border-radius: 12px; background: #ecfdf5; border: 1px solid #10b981; font-size: 13px; font-weight: bold; color: #065f46; display: none; }
+  .next { margin-top: 10px; width: 100%; padding: 12px; border: none; border-radius: 14px; background: #059669; color: #fff; font-size: 17px; font-weight: bold; cursor: pointer; display: none; }
+  .row-box { display: flex; justify-content: center; gap: 7px; padding: 8px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; min-height: 60px; margin-bottom: 8px; flex-wrap: wrap; }
+  .slot { width: 44px; height: 44px; border-radius: 12px; border: 2px dashed #94a3b8; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #94a3b8; }
+  .c-btn { width: 52px; height: 52px; border-radius: 15px; border: 3px solid #fff; box-shadow: 0 4px 0 rgba(0,0,0,0.2); cursor: pointer; }
+  .mem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tile { height: 74px; border-radius: 15px; background: #2a9d8f; color: #fff; font-size: 28px; font-weight: bold; border: none; cursor: pointer; }
+  .tile.open { background: #fff; border: 3px solid #2a9d8f; font-size: 36px; }
+  .w-btn { padding: 9px 14px; border-radius: 12px; border: none; font-size: 18px; font-weight: bold; background: #0284c7; color: #fff; cursor: pointer; margin: 3px; }
+  .cert { border: 4px double #d97706; background: #fffbeb; padding: 14px; border-radius: 18px; margin: 8px 0; }
+</style>
+</head>
+<body>
+<div class="card" id="app"></div>
+<script>
+const db = {
+  quran: [
+    { vis: "📖", q: "ما هي السورة التي تعدل ثلث القرآن الكريم؟", opts: ["سورة الفلق", "سورة الإخلاص", "سورة الكوثر"], ans: 1, why: "سورة الإخلاص تتحدث عن توحيد الله وصفاته، ولذلك تعدل ثلث القرآن." },
+    { vis: "🕌", q: "ما هي أعظم سورة في القرآن ونقرأها في كل ركعة؟", opts: ["سورة الفاتحة", "سورة الناس", "سورة العصر"], ans: 0, why: "سورة الفاتحة هي أم الكتاب وأعظم سورة في القرآن، ولا تصح الصلاة إلا بها." },
+    { vis: "💧", q: "ما اسم النهر الذي أعطاه الله للنبي محمد في الجنة؟", opts: ["نهر النيل", "نهر الكوثر", "نهر الفرات"], ans: 1, why: "قال تعالى: إنا أعطيناك الكوثر، وهو نهر عظيم في الجنة." },
+    { vis: "🐘", q: "في أي سورة ذكر الله قصة أصحاب الفيل الذين أرادوا هدم الكعبة؟", opts: ["سورة قريش", "سورة الفيل", "سورة الماعون"], ans: 1, why: "حمى الله بيته الحرام وأرسل عليهم طيراً أبابيل في سورة الفيل." },
+    { vis: "🌙", q: "في أي ليلة مباركة أنزل الله القرآن الكريم؟", opts: ["ليلة الجمعة", "ليلة القدر", "ليلة العيد"], ans: 1, why: "قال تعالى: إنا أنزلناه في ليلة القدر، وهي خير من ألف شهر." },
+    { vis: "🛡️", q: "ما هما السورتان اللتان نسميهما المعوذتين ونقرؤهما للحفظ؟", opts: ["الفلق والناس", "الكوثر والنصر", "العصر والفيل"], ans: 0, why: "سورتا الفلق والناس تحفظان المسلم بإذن الله من كل شر." }
+  ],
+  athkar: [
+    { vis: "🍲", q: "ماذا يقول المسلم الذكي قبل أن يبدأ الأكل أو الشرب؟", opts: ["بسم الله", "الحمد لله", "أستغفر الله"], ans: 0, why: "نقول بسم الله ليبارك الله لنا في طعامنا ويحفظنا من الشيطان." },
+    { vis: "🍽️", q: "ماذا يقول المسلم بعد أن ينتهي من الأكل ويشبع؟", opts: ["سبحان الله", "الحمد لله الذي أطعمني هذا", "الله أكبر"], ans: 1, why: "شكر الله بعد الطعام يزيد النعمة ويرضي الله عنا." },
+    { vis: "🤧", q: "ماذا تقول إذا عطست، وبماذا يرد عليك أخوك المسلم؟", opts: ["الحمد لله، يرحمك الله", "سبحان الله، أهلاً بك", "الله أكبر، شكراً"], ans: 0, why: "من آداب الإسلام أن يحمد العاطس الله، فيدعو له من يسمعه بقوله يرحمك الله." },
+    { vis: "😴", q: "ماذا تقول قبل أن تنام على جانبك الأيمن؟", opts: ["باسمك اللهم أموت وأحيا", "توكلت على الله", "غفرانك"], ans: 0, why: "نذكر الله قبل النوم ليحفظنا في منامنا حتى نستيقظ بخير." },
+    { vis: "🕌", q: "بأي رجل ندخل المسجد، وماذا نقول عند الدخول؟", opts: ["اليمنى: اللهم افتح لي أبواب رحمتك", "اليسرى: غفرانك", "الاثنتين معاً"], ans: 0, why: "ندخل المسجد بالرجل اليمنى ونسأل الله من رحمته." }
+  ],
+  prophets: [
+    { vis: "🚢🌊", q: "من هو النبي الذي أمره الله ببناء سفينة عظيمة لينجو من الطوفان؟", opts: ["نوح عليه السلام", "موسى عليه السلام", "يوسف عليه السلام"], ans: 0, why: "دعا نوح عليه السلام قومه تسعمائة وخمسين سنة وبنى السفينة بأمر الله." },
+    { vis: "🐋🤲", q: "من هو النبي الذي ابتلعه الحوت فسبّح الله في بطنه فنجّاه؟", opts: ["إبراهيم عليه السلام", "يونس عليه السلام", "سليمان عليه السلام"], ans: 1, why: "دعا يونس عليه السلام ربه فاستجاب الله له ونجاه من الغم." },
+    { vis: "🔥❄️", q: "من هو النبي الذي ألقاه قومه في النار فجعلها الله برداً وسلاماً عليه؟", opts: ["إبراهيم عليه السلام", "صالح عليه السلام", "داود عليه السلام"], ans: 0, why: "قال الله للنار: يا نار كوني برداً وسلاماً على إبراهيم." },
+    { vis: "🌊🦯", q: "من هو النبي الذي ضرب البحر بعصاه فانفلق طريقاً يابساً؟", opts: ["عيسى عليه السلام", "موسى عليه السلام", "هود عليه السلام"], ans: 1, why: "نجّى الله موسى عليه السلام وقومه من فرعون بمعجزة انشقاق البحر." },
+    { vis: "🐜👑", q: "من هو النبي الذي علمه الله لغة الطير والنمل وسخّر له الرياح؟", opts: ["سليمان عليه السلام", "أيوب عليه السلام", "زكريا عليه السلام"], ans: 0, why: "تبسّم سليمان عليه السلام ضاحكاً من قول النملة وشكر الله على نعمه." }
+  ],
+  logic: [
+    { vis: "⚖️🪶", q: "أيهما أثقل: كيلو من الحديد أم كيلو من الريش؟", opts: ["كيلو الحديد", "كيلو الريش", "متساويان في الوزن"], ans: 2, why: "كلاهما وزنه كيلو واحد بالضبط! الاختلاف في الحجم فقط." },
+    { vis: "🧩🔢", q: "أكمل النمط الذكي: خمسة، عشرة، خمسة عشر، عشرون، ما الرقم التالي؟", opts: ["اثنان وعشرون", "خمسة وعشرون", "ثلاثون"], ans: 1, why: "في كل مرة نزيد خمسة، وبعد العشرين يصبح الناتج خمسة وعشرين." },
+    { vis: "🚗🚌", q: "أي شيء لا ينتمي للمجموعة؟ (تفاحة - موزة - سيارة - عنب)", opts: ["السيارة", "العنب", "التفاحة"], ans: 0, why: "التفاحة والموزة والعنب فواكه، أما السيارة فهي وسيلة نقل." },
+    { vis: "📅⏰", q: "إذا كان اليوم هو السبت، فماذا سيكون بعد غد؟", opts: ["الأحد", "الاثنين", "الثلاثاء"], ans: 1, why: "غداً هو الأحد، وبعد غد هو يوم الاثنين." },
+    { vis: "🕯️💡", q: "إذا أشعلت ثلاث شمعات ثم انطفأت واحدة منها، كم شمعة بقيت؟", opts: ["شمعتان", "ثلاث شمعات", "شمعة واحدة"], ans: 1, why: "بقيت ثلاث شمعات موجودة، واحدة منطفئة واثنتان مشتعلتان!" }
+  ],
+  math: [
+    { vis: "🍎➕🍎", q: "معك أربع تفاحات وأعطاك أبوك ثلاث تفاحات، ثم أكلت واحدة، كم بقي؟", opts: ["ست تفاحات", "سبع تفاحات", "خمس تفاحات"], ans: 0, why: "أربعة زائد ثلاثة يساوي سبعة، وعندما نأكل واحدة يبقى ست تفاحات." },
+    { vis: "🖐️🖐️", q: "كم عدد أصابع اليدين معاً؟", opts: ["خمسة أصابع", "عشرة أصابع", "ثمانية أصابع"], ans: 1, why: "في كل يد خمسة أصابع، والمجموع عشرة أصابع." },
+    { vis: "🐥🐥", q: "في المزرعة خمس دجاجات، لكل دجاجة رجلان اثنتان، كم عدد أرجلهن جميعاً؟", opts: ["عشرة أرجل", "خمسة أرجل", "ثمانية أرجل"], ans: 0, why: "خمس دجاجات ضرب رجلين يساوي عشرة أرجل." },
+    { vis: "🍬🎁", q: "معك عشر قطع حلوى وتريد تقسيمها بالتساوي على أخويك الاثنين، كم يأخذ كل واحد؟", opts: ["خمس قطع", "ثلاث قطع", "أربع قطع"], ans: 0, why: "عشرة تقسيم اثنين يساوي خمس قطع لكل واحد منهما." },
+    { vis: "🕒⏰", q: "كم دقيقة في الساعة الكاملة؟", opts: ["ثلاثون دقيقة", "ستون دقيقة", "مائة دقيقة"], ans: 1, why: "الساعة الكاملة تتكون من ستين دقيقة." }
+  ],
+  lang: [
+    { vis: "🗣️📚", q: "ما هو مضاد وعكس كلمة الصدق؟", opts: ["الأمانة", "الكذب", "الشجاعة"], ans: 1, why: "المؤمن يتحرى الصدق دائماً لأن الصدق يهدي إلى البر وإلى الجنة." },
+    { vis: "🦁👑", q: "ماذا يُسمى بيت الأسد في اللغة العربية؟", opts: ["عُش", "عَرِين", "جُحر"], ans: 1, why: "بيت الأسد يُسمى عرين، وبيت الطائر يُسمى عش." },
+    { vis: "🐫🏜️", q: "ما هو جمع كلمة جَمَل؟", opts: ["جِمَال", "جَمَلَات", "أَجْمَل"], ans: 0, why: "جمع جَمَل هو جِمَال، وقد ذكرها الله في القرآن." },
+    { vis: "🌙⭐", q: "ما هو ضد كلمة الليل؟", opts: ["الظلام", "النهار", "المساء"], ans: 1, why: "خلق الله الليل للراحة والنوم، والنهار للعمل وطلب العلم." },
+    { vis: "🐝🍯", q: "ماذا يُسمى صوت النحل في اللغة العربية؟", opts: ["زئير", "طنين", "مواء"], ans: 1, why: "صوت النحل طنين، وصوت الأسد زئير، وصوت القط مواء." }
+  ],
+  nature: [
+    { vis: "🌍☀️", q: "من أين يستمد القمر نوره الذي يضيء لنا الليل؟", opts: ["يعكس ضوء الشمس", "يشتعل بالنار", "يعمل بالكهرباء"], ans: 0, why: "القمر جسم معتم يعكس ضوء الشمس الساقط عليه كالمرآة." },
+    { vis: "🐝🍯", q: "ما هي الحشرة المباركة التي ذكرها الله في القرآن وتصنع لنا العسل؟", opts: ["الفراشة", "النحلة", "النملة"], ans: 1, why: "أوحى الله إلى النحل أن تصنع العسل الذي فيه شفاء للناس." },
+    { vis: "🌱💧", q: "ماذا يحتاج النبات لكي ينمو ويكبر؟", opts: ["الماء والهواء وضوء الشمس", "الظلام والثلج", "الحلوى"], ans: 0, why: "سخر الله الشمس والماء والهواء لينمو النبات ويعطينا الثمار." },
+    { vis: "🐋🌊", q: "ما هو أضخم حيوان يعيش على وجه الأرض؟", opts: ["الفيل", "الحوت الأزرق", "الزرافة"], ans: 1, why: "الحوت الأزرق يعيش في المحيطات وهو أكبر مخلوق خلقه الله على الأرض." },
+    { vis: "🌈🌧️", q: "متى يظهر قوس المطر الملون في السماء؟", opts: ["في منتصف الليل", "عند سقوط المطر مع وجود الشمس", "في العواصف الرملية"], ans: 1, why: "ينكسر ضوء الشمس داخل قطرات المطر فيظهر لنا سبعة ألوان جميلة." }
+  ],
+  body: [
+    { vis: "🦷✨", q: "كم مرة يجب أن ننظف أسناننا يومياً لنحافظ عليها قوية؟", opts: ["مرة في الأسبوع", "مرتين صباحاً وقبل النوم", "لا نحتاج لتنظيفها"], ans: 1, why: "تنظيف الأسنان صباحاً وقبل النوم يحميها من التسوس ويحفظ صحة الفم." },
+    { vis: "💧🏃", q: "ما هو أهم شراب خلقه الله ويحتاج إليه جسم الإنسان ليعيش؟", opts: ["الماء النقي", "المشروبات الغازية", "الشاي"], ans: 0, why: "قال تعالى: وجعلنا من الماء كل شيء حي، فالماء سر الحياة والصحة." },
+    { vis: "🫀🩸", q: "ما هو العضو الذي يضخ الدم إلى جميع أنحاء جسمك ليلاً ونهاراً؟", opts: ["المعدة", "القلب", "الرئة"], ans: 1, why: "القلب يعمل بقدرة الله دون توقف ليوزع الدم والغذاء على كل الجسم." },
+    { vis: "🧼🤲", q: "متى يجب أن نغسل أيدينا بالماء والصابون؟", opts: ["قبل الأكل وبعده وعند العودة للبيت", "مرة واحدة في الشهر", "لا داعي لغسلها"], ans: 0, why: "غسل اليدين يحمينا من الجراثيم والأمراض، والنظافة من الإيمان." },
+    { vis: "🥕👁️", q: "أي حاسة من الحواس الخمس نستخدمها لتمييز الألوان وقراءة القرآن؟", opts: ["حاسة السمع", "حاسة البصر", "حاسة الشم"], ans: 1, why: "أنعم الله علينا بنعمة البصر لنرى بديع خلقه ونقرأ كتابه." }
+  ],
+  safety: [
+    { vis: "🚪🛡️", q: "إذا كنت وحدك في البيت وطرق الباب شخص غريب لا تعرفه، ماذا تفعل؟", opts: ["أفتح له الباب فوراً", "لا أفتح الباب وأخبر والديّ فوراً", "أخرج معه للشارع"], ans: 1, why: "الطفل الواعي يحافظ على سلامته ولا يفتح الباب للغرباء أبداً." },
+    { vis: "🚦🚶", q: "ما هو لون إشارة المرور الذي يسمح للمشاة بعبور الشارع بأمان؟", opts: ["الأحمر", "الأخضر", "الأصفر"], ans: 1, why: "اللون الأخضر للمشاة يعني الأمان للعبور مع النظر يميناً ويساراً." },
+    { vis: "🔌⚡", q: "هل يجوز لمس أسلاك الكهرباء أو وضع أشياء معدنية في القابس؟", opts: ["نعم عادي", "لا أبداً، هذا خطر جداً", "فقط إذا كنت أرتدي حذاء"], ans: 1, why: "الكهرباء خطيرة جداً ويجب الابتعاد عن الأسلاك والأجهزة المكشوفة." },
+    { vis: "🤝❤️", q: "إذا أخطأت وكسرت كوباً في البيت بدون قصد، ماذا يفعل البطل الصادق؟", opts: ["يكذب ويقول أخي كسره", "يعتذر بصدق ويقول الحقيقة", "يختبئ تحت السرير"], ans: 1, why: "الصدق شجاعة، والله يحب الطفل الصادق الذي يعترف بخطئه ويعتذر." },
+    { vis: "📱⏰", q: "ما هي الطريقة الذكية لاستخدام الجوال والألعاب الإلكترونية؟", opts: ["اللعب طوال اليوم والليل", "وقت قصير ومفيد بعد أداء الصلاة والواجبات", "اللعب وقت الأكل"], ans: 1, why: "تنظيم الوقت يحفظ عيوننا وعقولنا ويجعلنا متفوقين في حياتنا." }
+  ]
+};
+db.exam = [db.quran[0], db.quran[1], db.athkar[0], db.prophets[0], db.logic[0], db.logic[1], db.math[0], db.lang[0], db.nature[0], db.safety[0]];
+let stars = Number(localStorage.getItem('smart_stars') || 0);
+function say(txt) {
+  try {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const clean = txt.replace(/[^\u0600-\u06FF\s،!؟:]/g, '');
+      const u = new SpeechSynthesisUtterance(clean);
+      const vs = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.includes('ar'));
+      const male = vs.find(v => /male|majed|tarik|naayf|hamdan|maged/i.test(v.name)) || vs[vs.length - 1];
+      if (male) u.voice = male;
+      u.lang = 'ar-SA'; u.rate = 0.92; u.pitch = 0.78;
+      window.speechSynthesis.speak(u);
+    }
+  } catch (e) {}
+}
+function addStar(n) { stars += n; localStorage.setItem('smart_stars', stars); }
+
+function showHome() {
+  const rank = stars >= 300 ? 'عالم صغير 🏆' : (stars >= 150 ? 'عبقري متميز 🚀' : 'مستكشف ذكي 🎓');
+  document.getElementById('app').innerHTML = `
+    <div class="mascot" onclick="say('أهلاً بك في موسوعة العبقري المسلم! اختر أي قسم لنبدأ التعلم واللعب!')">
+      <span style="font-size:38px;">👦</span>
+      <div class="bubble">اضغط عليّ لأتحدث! النجوم: <b>${stars} ⭐</b> | <b>${rank}</b></div>
+    </div>
+    <div class="title">موسوعة العبقري المسلم</div>
+    <div class="sub">13 قسماً ولعبة تفاعلية ناطقة لبناء الإيمان والذكاء</div>
+    <div class="grid">
+      <button class="btn b1" onclick="startQuiz('quran','القرآن وقصار السور')"><span class="icon">📖</span><span>القرآن وقصار السور</span></button>
+      <button class="btn b2" onclick="startQuiz('athkar','الأذكار والآداب')"><span class="icon">🤲</span><span>الأذكار والآداب</span></button>
+      <button class="btn b3" onclick="startQuiz('prophets','قصص الأنبياء')"><span class="icon">🕌</span><span>قصص الأنبياء</span></button>
+      <button class="btn b4" onclick="startQuiz('logic','الذكاء والمنطق')"><span class="icon">🧠</span><span>الذكاء والمنطق</span></button>
+      <button class="btn b5" onclick="startColors()"><span class="icon">🎨</span><span>ترتيب الألوان</span></button>
+      <button class="btn b6" onclick="startMemory()"><span class="icon">🃏</span><span>الذاكرة والصور</span></button>
+      <button class="btn b7" onclick="startQuiz('math','الحساب الذكي')"><span class="icon">🔢</span><span>الحساب الذكي</span></button>
+      <button class="btn b8" onclick="startQuiz('lang','الفصاحة واللغة')"><span class="icon">🗣️</span><span>الفصاحة واللغة</span></button>
+      <button class="btn b9" onclick="startPuzzle()"><span class="icon">🧩</span><span>تركيب الآيات</span></button>
+      <button class="btn b10" onclick="startQuiz('nature','الكون والطبيعة')"><span class="icon">🌍</span><span>الكون والطبيعة</span></button>
+      <button class="btn b11" onclick="startQuiz('body','الصحة والجسم')"><span class="icon">🩺</span><span>الصحة والجسم</span></button>
+      <button class="btn b12" onclick="startQuiz('safety','الوعي والأمان')"><span class="icon">🛡️</span><span>الوعي والأمان</span></button>
+      <button class="btn" style="grid-column:span 2;background:linear-gradient(45deg,#f59e0b,#d97706);font-size:15.5px;" onclick="startQuiz('exam','الاختبار الشامل وشهادة التفوق')"><span class="icon">🏆</span><span>الاختبار الشامل وشهادة التفوق</span></button>
+    </div>`;
+}
+
+let qList = [], qIdx = 0, qScore = 0, qCat = '';
+function startQuiz(cat, title) {
+  say(title); qCat = cat; qList = db[cat]; qIdx = 0; qScore = 0; renderQ();
+}
+function renderQ() {
+  const item = qList[qIdx];
+  document.getElementById('app').innerHTML = `
+    <div class="top-bar"><button class="home-btn" onclick="showHome()">🏠</button><span>السؤال ${qIdx+1} من ${qList.length}</span><span>⭐ ${stars}</span></div>
+    <div class="mascot" onclick="say(document.getElementById('msg').innerText)"><span style="font-size:36px;" id="owl">👦</span><div class="bubble" id="msg">اضغط على السؤال أو الخيارات لأقرأها لك! 🔊</div></div>
+    <div class="vis" onclick="say(item.q)">${item.vis}</div>
+    <div class="q-text" onclick="say(item.q)">🔊 ${item.q}</div>
+    <div class="opts" id="opts"></div>
+    <div class="why" id="why"></div>
+    <button class="next" id="next" onclick="nextQ()">التالي ◀</button>`;
+  item.opts.forEach((o, i) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.innerText = o;
+    b.onclick = () => checkQ(i, b, o); document.getElementById('opts').appendChild(b);
+  });
+  setTimeout(() => say(item.q), 400);
+}
+function checkQ(i, btn, label) {
+  const item = qList[qIdx], msg = document.getElementById('msg');
+  if (i === item.ans) {
+    qScore++; addStar(10); btn.style.background = '#d1fae5'; btn.style.borderColor = '#059669';
+    document.getElementById('owl').innerText = '😍'; msg.innerText = 'أحسنت! ' + label + '، إجابة صحيحة!';
+    const w = document.getElementById('why'); w.innerText = '💡 الفائدة: ' + item.why; w.style.display = 'block';
+    document.getElementById('next').style.display = 'block';
+    document.querySelectorAll('.opt').forEach(b => b.disabled = true);
+    say(label + '، إجابة صحيحة! ' + item.why);
+  } else {
+    btn.style.background = '#fee2e2'; btn.style.borderColor = '#dc2626';
+    document.getElementById('owl').innerText = '🤔'; msg.innerText = 'اخترت: ' + label + '، إجابة خاطئة، حاول مرة أخرى!';
+    say('اخترت ' + label + '، إجابة خاطئة، حاول مرة أخرى');
+  }
+}
+function nextQ() {
+  qIdx++; if (qIdx < qList.length) renderQ();
+  else {
+    const isEx = qCat === 'exam';
+    const cert = isEx ? `<div class="cert"><h3 style="color:#b45309;margin:4px 0;">شهادة تفوق وذكاء 🏆</h3><p style="font-size:14px;">اجتاز البطل الاختبار الشامل بنجاح! النتيجة: <b>${qScore} من ${qList.length}</b> 👏</p></div>` : `<p>أنهيت القسم بنجاح وزاد علمك ووعيك!</p>`;
+    document.getElementById('app').innerHTML = `<div style="font-size:65px;">👏😍👏</div><h2>${isEx?'مبارك التخرج يا عبقري!':'أحسنت يا بطل!'}</h2>${cert}<div style="font-size:19px;font-weight:bold;color:#d97706;margin:10px 0;">مجموع نجومك: ${stars} ⭐</div><button class="next" style="display:block;" onclick="showHome()">العودة للرئيسية 🏠</button>`;
+    say('مبارك يا عبقري! نتيجتك ممتازة، بارك الله فيك!');
+  }
+}
+
+function startColors() {
+  say('لعبة ترتيب الألوان');
+  const cols = [{n:'أحمر',h:'#ef4444'},{n:'أزرق',h:'#3b82f6'},{n:'أخضر',h:'#10b981'},{n:'أصفر',h:'#f59e0b'},{n:'بنفسجي',h:'#8b5cf6'}];
+  let lvl = 1, tSeq = [], uSeq = [];
+  function newL() {
+    const cnt = Math.min(3 + Math.floor((lvl-1)/2), 6); tSeq = []; uSeq = [];
+    for(let i=0;i<cnt;i++) tSeq.push(cols[Math.floor(Math.random()*cols.length)]);
+    drawC();
+  }
+  function drawC() {
+    document.getElementById('app').innerHTML = `<div class="top-bar"><button class="home-btn" onclick="showHome()">🏠</button><span>المرحلة ${lvl}</span><span>⭐ ${stars}</span></div><div class="mascot"><span style="font-size:36px;" id="owl">👦</span><div class="bubble" id="msg">رتّب الألوان في الأسفل لتشبه الشكل في الأعلى! 🎨</div></div><div style="font-size:13px;font-weight:bold;margin-bottom:4px;">👆 الشكل المطلوب:</div><div class="row-box" id="tBox"></div><div style="font-size:13px;font-weight:bold;margin-bottom:4px;">👇 ترتيبك أنت:</div><div class="row-box" id="uBox"></div><div id="pal" style="display:flex;justify-content:center;gap:8px;margin:10px 0;"></div><button class="opt" style="background:#ef4444;color:#fff;border:none;" onclick="uSeq=[];drawC()">مسح الترتيب 🔄</button>`;
+    tSeq.forEach(c => { const d=document.createElement('div'); d.className='slot'; d.style.background=c.h; d.style.border='none'; document.getElementById('tBox').appendChild(d); });
+    for(let i=0;i<tSeq.length;i++){ const d=document.createElement('div'); d.className='slot'; if(uSeq[i]){d.style.background=uSeq[i].h;d.style.border='none';}else d.innerText=i+1; document.getElementById('uBox').appendChild(d); }
+    cols.forEach(c => { const b=document.createElement('button'); b.className='c-btn'; b.style.background=c.h; b.onclick=()=>{
+      if(uSeq.length>=tSeq.length)return; say(c.n); uSeq.push(c); drawC();
+      if(uSeq.length===tSeq.length){
+        if(uSeq.every((v,x)=>v.h===tSeq[x].h)){ addStar(10); say('رائع! رتبت الألوان بدقة!'); setTimeout(()=>{lvl++;newL();},1400); }
+        else{ say('الترتيب مختلف، حاول مرة أخرى!'); setTimeout(()=>{uSeq=[];drawC();},1200); }
+      }
+    }; document.getElementById('pal').appendChild(b); });
+  }
+  newL();
+}
+
+function startMemory() {
+  say('لعبة الذاكرة وتطابق الصور');
+  const its = [{i:'🕌',n:'مسجد'},{i:'📖',n:'مصحف'},{i:'🕋',n:'كعبة'},{i:'🌙',n:'هلال'},{i:'🌴',n:'نخلة'},{i:'🦁',n:'أسد'}];
+  let deck = [...its,...its].sort(()=>Math.random()-0.5), flip=[], match=0, lock=false;
+  document.getElementById('app').innerHTML = `<div class="top-bar"><button class="home-btn" onclick="showHome()">🏠</button><span>الذاكرة الذكية</span><span>⭐ ${stars}</span></div><div class="mascot"><span style="font-size:36px;">👦</span><div class="bubble" id="msg">ابحث عن كل صورتين متشابهتين! 🃏</div></div><div class="mem-grid" id="mb"></div>`;
+  deck.forEach(it => {
+    const b=document.createElement('button'); b.className='tile'; b.innerText='؟';
+    b.onclick=()=>{
+      if(lock||b.classList.contains('open'))return; b.classList.add('open'); b.innerText=it.i; say(it.n); flip.push({b,it});
+      if(flip.length===2){ lock=true; const [a,c]=flip;
+        if(a.it.n===c.it.n){ addStar(10); match++; say('ممتاز! وجدت '+it.n); flip=[]; lock=false; if(match===its.length)setTimeout(()=>{say('عبقري! أنهيت اللعبة!');showHome();},1500); }
+        else setTimeout(()=>{a.b.classList.remove('open');a.b.innerText='؟';c.b.classList.remove('open');c.b.innerText='؟';flip=[];lock=false;},800);
+      }
+    }; document.getElementById('mb').appendChild(b);
+  });
+}
+
+function startPuzzle() {
+  say('لعبة تركيب الآيات والحكم');
+  const puz = [{h:'📖 رتّب آية الإخلاص:',w:['قُلْ','هُوَ','اللَّهُ','أَحَدٌ']},{h:'📖 رتّب آية الفاتحة:',w:['الْحَمْدُ','لِلَّهِ','رَبِّ','الْعَالَمِينَ']},{h:'🕌 حديث النظافة:',w:['الطُّهُورُ','شَطْرُ','الْإِيمَانِ']},{h:'🤝 حديث الأخلاق:',w:['الْكَلِمَةُ','الطَّيِّبَةُ','صَدَقَةٌ']},{h:'❤️ بر الوالدين:',w:['رِضَا','اللَّهِ','فِي','رِضَا','الْوَالِدَيْنِ']}];
+  let pi=0, ch=[];
+  function loadP(){
+    ch=[]; const p=puz[pi];
+    document.getElementById('app').innerHTML = `<div class="top-bar"><button class="home-btn" onclick="showHome()">🏠</button><span>المرحلة ${pi+1}/5</span><span>⭐ ${stars}</span></div><div class="mascot"><span style="font-size:36px;">👦</span><div class="bubble" id="msg">اضغط على الكلمات بالترتيب الصحيح! 🧩</div></div><div style="font-weight:bold;color:#047857;margin-bottom:6px;">${p.h}</div><div class="row-box" id="ansB" style="border-style:dashed;border-color:#10b981;"></div><div id="poolB" style="margin-bottom:10px;"></div><button class="opt" style="background:#ef4444;color:#fff;border:none;" onclick="loadP()">إعادة 🔄</button>`;
+    [...p.w].sort(()=>Math.random()-0.5).forEach(w=>{
+      const b=document.createElement('button'); b.className='w-btn'; b.innerText=w;
+      b.onclick=()=>{
+        b.style.visibility='hidden'; ch.push(w); say(w);
+        const t=document.createElement('button'); t.className='w-btn'; t.style.background='#10b981'; t.innerText=w; document.getElementById('ansB').appendChild(t);
+        if(ch.length===p.w.length){
+          if(ch.join(' ')===p.w.join(' ')){ addStar(15); say('ما شاء الله! رتبتها بدقة!'); setTimeout(()=>{pi++;if(pi<puz.length)loadP();else showHome();},1500); }
+          else{ say('الترتيب غير صحيح، حاول مرة أخرى!'); setTimeout(loadP,1200); }
+        }
+      }; document.getElementById('poolB').appendChild(b);
+    });
+  }
+  loadP();
+}
+showHome();
+</script>
+</body>
+</html>
